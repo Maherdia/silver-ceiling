@@ -1,23 +1,57 @@
-## Start here
+# Silver Ceiling Contracting
 
-1. Run `npm install`.
-2. Edit `src/data/siteConfig.js` for company identity, branding, contact details, SEO, hero, about text, and homepage messaging.
-3. Edit `src/data/products.js` for product and solution categories.
-4. Edit `src/data/projects.js` for projects.
-5. Edit `src/data/certificates.js` for certificates.
-6. Replace files in `src/assets/logos`, `src/assets/images`, and `src/assets/products`.
-7. Connect the quote form in `src/pages/Contact/Contact.jsx` to a secure serverless endpoint or form provider.
-8. Run `npm run build` before deployment.
+Official website for **Silver Ceiling Contracting**, a Saudi contracting company providing integrated construction, interior finishing, renovation, landscaping, outdoor development, and turnkey project solutions.
 
-Recommended customization per company:
-- company logo and colors
-- hero and section photography
-- service categories and wording
-- projects and certifications
-- domain email recipient
-- metadata and favicon
-- at least some layout/section-order differences so the sites feel related but not cloned
+## Website Overview
 
-## Quote form security
+The website presents Silver Ceiling’s services, project experience, company profile, and contact information through a responsive React interface.
 
-Never put SMTP passwords or domain-email credentials in React code. Use environment variables in a serverless function (Vercel/Netlify/Cloudflare/AWS) or a trusted form service.
+## Main Pages
+
+- Home
+- Services
+- Projects
+- Contact
+- About Us
+
+## Services
+
+- Design & Planning
+- General Contracting
+- Interior Fit-Out & Finishing
+- Renovation & Restoration
+- Landscaping & Hardscape
+- Swimming Pools, Spa & Wellness
+- Pergolas, Gazebos & Outdoor Majlis
+- Custom Woodwork, Doors & Joinery
+- Luxury Residential Interiors
+- Entrances, Staircases & Architectural Details
+
+## Features
+
+- Responsive desktop, tablet, and mobile design
+- Modern animated navigation
+- Service image galleries
+- Full-screen image lightbox
+- Project filtering
+- Search modal
+- Google Maps integration
+- Phone, email, and WhatsApp contact actions
+- Centralized company configuration
+- React Router navigation
+
+## Technologies
+
+- React
+- Vite
+- React Router
+- React Icons
+- CSS
+- JavaScript
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm install
