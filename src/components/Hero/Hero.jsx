@@ -1,40 +1,13 @@
 import "./Hero.css";
 
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
 import siteConfig from "../../data/siteConfig";
 
 function Hero() {
-  const [isMobile, setIsMobile] = useState(() =>
-    window.matchMedia("(max-width: 1000px)").matches
-  );
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(max-width: 1000px)"
-    );
-
-    const handleChange = (event) => {
-      setIsMobile(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener(
-        "change",
-        handleChange
-      );
-    };
-  }, []);
-
   const hero = siteConfig.hero ?? {};
   const images = siteConfig.images ?? {};
 
-  const heroImage = isMobile
-    ? images.heroMobile ?? images.heroDesktop
-    : images.heroDesktop ?? images.heroMobile;
+  const heroImage = images.heroDesktop;
 
   const primaryButton = hero.primaryButton ?? {
     label: "Explore Our Services",
@@ -52,7 +25,7 @@ function Hero() {
           : undefined
       }
     >
-      <div className="overlay" />
+      <div className="hero-overlay" />
 
       <div className="hero-content">
         {hero.eyebrow && (
@@ -62,12 +35,12 @@ function Hero() {
         )}
 
         <h1>
-          {hero.title ?? "Building Exceptional Spaces"}
+          <span>From Vision</span>
+          <span>to Completion.</span>
         </h1>
 
         <p>
-          {hero.description ??
-            "Silver Ceiling Contracting provides integrated contracting, interior finishing, renovation, landscaping, and turnkey project solutions tailored to the specific requirements of each client. From initial planning and coordination through site execution, detailed finishing, and final handover, every stage is managed with careful attention to quality, functionality, and architectural detail."}
+          {hero.description}
         </p>
 
         <div className="hero-actions">

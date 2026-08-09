@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap");
+
 :root {
     --brand-primary: #6f7478;
     --brand-dark: #3e4347;
@@ -11,6 +13,18 @@
 
     --white: #ffffff;
     --black: #111111;
+
+    --font-display:
+        "Cormorant Garamond",
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    --font-sans:
+        "Inter",
+        Arial,
+        Helvetica,
+        sans-serif;
 
     --container-width: 1200px;
     --section-spacing: 100px;
@@ -28,13 +42,28 @@ html {
 
 body {
     min-width: 320px;
+
     overflow-x: hidden;
 
     background: var(--page-background);
     color: var(--text-primary);
 
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
 }
 
 img {
@@ -58,7 +87,9 @@ a {
 }
 
 .container {
-    width: min(100% - 40px, var(--container-width));
+    width: min(100% - 40px,
+            var(--container-width));
+
     margin-inline: auto;
 }
 
@@ -69,9 +100,10 @@ a {
 
     color: var(--brand-accent);
 
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
 }
 
@@ -86,13 +118,15 @@ a {
     padding: 13px 24px;
 
     border: 1px solid transparent;
-    border-radius: 4px;
+    border-radius: 3px;
 
     text-decoration: none;
 
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 
     transition:
         background 0.25s ease,
@@ -108,11 +142,15 @@ a {
 
 .primary-btn:hover {
     background: var(--brand-accent);
+
     transform: translateY(-2px);
 }
 
 .secondary-btn {
-    border-color: rgba(255, 255, 255, 0.65);
+    border-color: rgba(255,
+            255,
+            255,
+            0.65);
 
     background: transparent;
     color: var(--white);
@@ -133,6 +171,7 @@ a {
     }
 
     .container {
-        width: min(100% - 30px, var(--container-width));
+        width: min(100% - 30px,
+                var(--container-width));
     }
 }

@@ -1,8 +1,7 @@
 import logo from "../assets/logos/silver-ceiling-logo-gold.png";
 
-import heroDesktop from "../assets/hero/hero-image-home.png";
-import heroMobile from "../assets/hero/hero-images-mobile.png";
-import pageHeader from "../assets/hero/hero-images.png";
+import heroDesktop from "../assets/hero/hero-image-home.webp";
+import pageHeader from "../assets/hero/hero-images.webp";
 
 const siteConfig = {
   company: {
@@ -22,7 +21,6 @@ const siteConfig = {
 
   images: {
     heroDesktop,
-    heroMobile,
     pageHeader,
   },
 
@@ -38,8 +36,11 @@ const siteConfig = {
   },
 
   hero: {
-    eyebrow: "Silver Ceiling Contracting",
-    title: "Building Exceptional Spaces",
+    eyebrow:
+      "Contracting · Interiors · Landscape · Riyadh",
+
+    title: "From Vision to Completion.",
+
     description:
       "Silver Ceiling Contracting delivers integrated construction, interior finishing, renovation, landscaping, and turnkey project solutions tailored to the requirements of each client. From early planning and coordination through site execution, detailed finishing, and final handover, every stage is managed with careful attention to functionality, workmanship, and architectural detail.",
 
