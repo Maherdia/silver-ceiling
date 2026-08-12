@@ -1,4 +1,4 @@
-import logo from "../assets/logos/silver-ceiling-logo-gold.png";
+import logo from "../assets/logos/silver-ceiling-logo-gold.webp";
 
 import heroDesktop from "../assets/hero/hero-image-home.webp";
 import pageHeader from "../assets/hero/hero-images.webp";
@@ -14,7 +14,8 @@ const siteConfig = {
   },
 
   seo: {
-    title: "Silver Ceiling Contracting",
+    siteUrl: "https://silverceiling.sa",
+    title: "Silver Ceiling Contracting | Riyadh",
     description:
       "Silver Ceiling Contracting provides integrated contracting, interior fit-out, renovation, landscaping, outdoor development, and turnkey project solutions in Saudi Arabia.",
   },
@@ -28,7 +29,7 @@ const siteConfig = {
     primary: "#6F7478",
     dark: "#3E4347",
     light: "#B8BDC1",
-    accent: "#9A8466",
+    accent: "#7C684E",
     background: "#F4F4F1",
     text: "#242729",
     muted: "#686D70",

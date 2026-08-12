@@ -5,62 +5,19 @@ import "./index.css";
 import App from "./App.jsx";
 import siteConfig from "./data/siteConfig";
 
-document.title = siteConfig.seo.title;
+const rootStyle = document.documentElement.style;
 
-let descriptionMeta = document.querySelector(
-    'meta[name="description"]'
-);
-
-if (!descriptionMeta) {
-    descriptionMeta = document.createElement("meta");
-    descriptionMeta.name = "description";
-    document.head.appendChild(descriptionMeta);
-}
-
-descriptionMeta.content = siteConfig.seo.description;
-
-document.documentElement.style.setProperty(
-    "--brand-primary",
-    siteConfig.branding.primary
-);
-
-document.documentElement.style.setProperty(
-    "--brand-dark",
-    siteConfig.branding.dark
-);
-
-document.documentElement.style.setProperty(
-    "--brand-light",
-    siteConfig.branding.light
-);
-
-document.documentElement.style.setProperty(
-    "--brand-accent",
-    siteConfig.branding.accent
-);
-
-document.documentElement.style.setProperty(
-    "--page-background",
-    siteConfig.branding.background
-);
-
-document.documentElement.style.setProperty(
-    "--text-primary",
-    siteConfig.branding.text
-);
-
-document.documentElement.style.setProperty(
-    "--text-muted",
-    siteConfig.branding.muted
-);
-
-document.documentElement.style.setProperty(
-    "--border-color",
-    siteConfig.branding.border
-);
+rootStyle.setProperty("--brand-primary", siteConfig.branding.primary);
+rootStyle.setProperty("--brand-dark", siteConfig.branding.dark);
+rootStyle.setProperty("--brand-light", siteConfig.branding.light);
+rootStyle.setProperty("--brand-accent", siteConfig.branding.accent);
+rootStyle.setProperty("--page-background", siteConfig.branding.background);
+rootStyle.setProperty("--text-primary", siteConfig.branding.text);
+rootStyle.setProperty("--text-muted", siteConfig.branding.muted);
+rootStyle.setProperty("--border-color", siteConfig.branding.border);
 
 createRoot(document.getElementById("root")).render(
-    <StrictMode>
-        <App />
-    </StrictMode>
+  <StrictMode>
+    <App />
+  </StrictMode>
 );

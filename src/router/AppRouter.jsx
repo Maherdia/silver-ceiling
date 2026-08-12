@@ -1,37 +1,41 @@
-import { Routes, Route, Navigate } from "react-router-dom";
-
-import Home from "../pages/Home/Home";
-import About from "../pages/About/About";
-import Products from "../pages/Products/Products";
-import Projects from "../pages/Projects/Projects";
-import Contact from "../pages/Contact/Contact";
+import { lazy, Suspense } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import ScrollToHash from "../components/ScrollToHash/ScrollToHash";
+import Seo from "../components/Seo/Seo";
+
+const Home = lazy(() => import("../pages/Home/Home"));
+const About = lazy(() => import("../pages/About/About"));
+const Products = lazy(() => import("../pages/Products/Products"));
+const Projects = lazy(() => import("../pages/Projects/Projects"));
+const Contact = lazy(() => import("../pages/Contact/Contact"));
+const NotFound = lazy(() => import("../pages/NotFound/NotFound"));
+
+function RouteFallback() {
+  return (
+    <div className="route-loading" role="status" aria-live="polite">
+      Loading…
+    </div>
+  );
+}
 
 function AppRouter() {
   return (
     <>
+      <Seo />
       <ScrollToHash />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-
-        {/* The existing Products page now acts as the Services page. */}
-        <Route path="/services" element={<Products />} />
-
-        {/* Redirect old template links to the new Services route. */}
-        <Route
-          path="/products"
-          element={<Navigate to="/services" replace />}
-        />
-
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/contact" element={<Contact />} />
-
-        {/* Redirect unknown URLs back to the homepage. */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Products />} />
+          <Route path="/products" element={<Navigate to="/services" replace />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </>
   );
 }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://silverceiling.sa/sitemap.xml

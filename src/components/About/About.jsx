@@ -72,7 +72,7 @@ function About() {
 
         <div className="about-btn-wrapper">
           <Link to="/about" className="about-btn">
-            LEARN MORE
+            DISCOVER SILVER CEILING
           </Link>
         </div>
       </div>

@@ -105,6 +105,8 @@
 }
 
 .dot{
+    padding:0;
+    border:0;
 
     width:12px;
 

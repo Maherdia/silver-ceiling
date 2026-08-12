@@ -1,12 +1,8 @@
 import "./Navbar.css";
 
+import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import {
-  FaSearch,
-  FaBars,
-  FaTimes,
-} from "react-icons/fa";
-import { useEffect, useState } from "react";
+import { FaBars, FaSearch, FaTimes } from "react-icons/fa";
 
 import useScroll from "../../hooks/useScroll";
 import navigation from "../../data/navigation";
@@ -17,24 +13,35 @@ function Navbar() {
   const scrolled = useScroll();
   const location = useLocation();
 
-  const [mobileMenu, setMobileMenu] =
-    useState(false);
+  const [mobileMenuState, setMobileMenuState] = useState({
+    open: false,
+    pathname: location.pathname,
+  });
+  const [searchOpen, setSearchOpen] = useState(false);
 
-  const [searchOpen, setSearchOpen] =
-    useState(false);
+  const mobileMenu =
+    mobileMenuState.open && mobileMenuState.pathname === location.pathname;
 
   const activeIndex = navigation.findIndex(
     (item) => item.path === location.pathname
   );
 
+  const closeMobileMenu = useCallback(() => {
+    setMobileMenuState({
+      open: false,
+      pathname: location.pathname,
+    });
+  }, [location.pathname]);
+
+  const closeSearch = useCallback(() => {
+    setSearchOpen(false);
+  }, []);
+
   const handleLogoClick = () => {
-    setMobileMenu(false);
+    closeMobileMenu();
 
     if (location.pathname === "/") {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -49,33 +56,20 @@ function Navbar() {
       }
     };
 
-    document.addEventListener(
-      "keydown",
-      handleShortcut
-    );
-
-    return () => {
-      document.removeEventListener(
-        "keydown",
-        handleShortcut
-      );
-    };
+    document.addEventListener("keydown", handleShortcut);
+    return () => document.removeEventListener("keydown", handleShortcut);
   }, []);
 
   useEffect(() => {
-    setMobileMenu(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
     if (!mobileMenu) {
-      document.body.style.overflow = "";
       return undefined;
     }
 
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [mobileMenu]);
 
@@ -90,10 +84,7 @@ function Navbar() {
           .filter(Boolean)
           .join(" ")}
       >
-        <nav
-          className="navbar"
-          aria-label="Main navigation"
-        >
+        <nav className="navbar" aria-label="Main navigation">
           <Link
             to="/"
             className="logo"
@@ -103,44 +94,30 @@ function Navbar() {
             <img
               src={siteConfig.company.logo}
               alt={`${siteConfig.company.name} logo`}
+              width="72"
+              height="72"
+              decoding="async"
             />
           </Link>
 
           <ul
-            className={
-              mobileMenu
-                ? "nav-links active"
-                : "nav-links"
-            }
+            id="primary-navigation"
+            className={mobileMenu ? "nav-links active" : "nav-links"}
             style={{
-              "--active-index":
-                activeIndex >= 0 ? activeIndex : 0,
-              "--indicator-opacity":
-                activeIndex >= 0 ? 1 : 0,
+              "--active-index": activeIndex >= 0 ? activeIndex : 0,
+              "--indicator-opacity": activeIndex >= 0 ? 1 : 0,
             }}
           >
-            <span
-              className="nav-active-indicator"
-              aria-hidden="true"
-            />
-
             {navigation.map((item) => {
-              const isActive =
-                location.pathname === item.path;
+              const isActive = location.pathname === item.path;
 
               return (
                 <li key={item.path}>
                   <Link
                     to={item.path}
-                    className={
-                      isActive ? "active" : ""
-                    }
-                    aria-current={
-                      isActive ? "page" : undefined
-                    }
-                    onClick={() =>
-                      setMobileMenu(false)
-                    }
+                    className={isActive ? "active" : ""}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={closeMobileMenu}
                   >
                     {item.label}
                   </Link>
@@ -155,9 +132,9 @@ function Navbar() {
               className="search-button"
               onClick={() => setSearchOpen(true)}
               aria-label="Open search"
+              aria-haspopup="dialog"
             >
-              <FaSearch />
-
+              <FaSearch aria-hidden="true" />
               <span>Search</span>
             </button>
 
@@ -165,22 +142,16 @@ function Navbar() {
               type="button"
               className="mobile-icon"
               onClick={() =>
-                setMobileMenu(
-                  (current) => !current
-                )
+                setMobileMenuState({
+                  open: !mobileMenu,
+                  pathname: location.pathname,
+                })
               }
-              aria-label={
-                mobileMenu
-                  ? "Close menu"
-                  : "Open menu"
-              }
+              aria-label={mobileMenu ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenu}
+              aria-controls="primary-navigation"
             >
-              {mobileMenu ? (
-                <FaTimes />
-              ) : (
-                <FaBars />
-              )}
+              {mobileMenu ? <FaTimes /> : <FaBars />}
             </button>
           </div>
         </nav>
@@ -190,15 +161,12 @@ function Navbar() {
         <button
           type="button"
           className="navbar-overlay"
-          onClick={() => setMobileMenu(false)}
+          onClick={closeMobileMenu}
           aria-label="Close navigation menu"
         />
       )}
 
-      <SearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-      />
+      {searchOpen && <SearchModal onClose={closeSearch} />}
     </>
   );
 }

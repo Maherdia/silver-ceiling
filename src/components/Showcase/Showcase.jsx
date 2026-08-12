@@ -110,6 +110,8 @@ function Showcase() {
                                     src={image}
                                     alt={`Silver Ceiling selected work ${index + 1
                                         }`}
+                                    loading="lazy"
+                                    decoding="async"
                                 />
 
                                 <span>View Image</span>
@@ -122,6 +124,9 @@ function Showcase() {
             {isOpen && (
                 <div
                     className="showcase-modal"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Selected project image viewer"
                     onClick={() => setActiveIndex(null)}
                 >
                     <button

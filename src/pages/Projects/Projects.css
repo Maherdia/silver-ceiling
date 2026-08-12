@@ -77,16 +77,16 @@
 .project-filters button:hover {
     transform: translateY(-2px);
 
-    border-color: #9a8466;
+    border-color: #7c684e;
 
     background: rgba(154, 132, 102, 0.14);
     color: #111;
 }
 
 .project-filters button.active {
-    border-color: #9a8466;
+    border-color: #7c684e;
 
-    background: #9a8466;
+    background: #7c684e;
     color: #fff;
 }
 
@@ -122,7 +122,7 @@
 .project-card:hover {
     transform: translateY(-7px);
 
-    border-color: #9a8466;
+    border-color: #7c684e;
 
     box-shadow: 0 20px 44px rgba(36, 39, 41, 0.13);
 }
@@ -139,7 +139,7 @@
 .project-category {
     display: inline-block;
 
-    color: #9a8466;
+    color: #7c684e;
 
     font-size: 11px;
     font-weight: 700;
@@ -167,7 +167,7 @@
 .project-location {
     margin-bottom: 22px;
 
-    color: #9a8466;
+    color: #7c684e;
 
     font-size: 13px;
     font-weight: 700;

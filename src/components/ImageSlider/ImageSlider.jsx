@@ -1,101 +1,84 @@
 import "./ImageSlider.css";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
-import {
-    FaChevronLeft,
-    FaChevronRight,
-} from "react-icons/fa";
+function ImageSlider({ images = [] }) {
+  const [current, setCurrent] = useState(0);
+  const imageCount = images.length;
+  const safeCurrent = imageCount > 0 ? current % imageCount : 0;
 
-function ImageSlider({ images }) {
+  const next = () => {
+    if (imageCount === 0) return;
+    setCurrent((previous) => (previous + 1) % imageCount);
+  };
 
-    const [current, setCurrent] = useState(0);
+  const prev = () => {
+    if (imageCount === 0) return;
+    setCurrent((previous) => (previous - 1 + imageCount) % imageCount);
+  };
 
-    const next = () => {
+  useEffect(() => {
+    if (imageCount <= 1) {
+      return undefined;
+    }
 
-        setCurrent((prev) => (prev + 1) % images.length);
+    const interval = window.setInterval(() => {
+      setCurrent((previous) => (previous + 1) % imageCount);
+    }, 5000);
 
-    };
+    return () => window.clearInterval(interval);
+  }, [imageCount]);
 
-    const prev = () => {
+  if (imageCount === 0) {
+    return null;
+  }
 
-        setCurrent((prev) =>
-            (prev - 1 + images.length) % images.length
-        );
+  return (
+    <div className="image-slider" aria-roledescription="carousel">
+      <img
+        src={images[safeCurrent]}
+        alt={`Slide ${safeCurrent + 1} of ${imageCount}`}
+        loading="lazy"
+        decoding="async"
+      />
 
-    };
+      {imageCount > 1 && (
+        <>
+          <button
+            type="button"
+            className="slider-arrow left"
+            onClick={prev}
+            aria-label="Previous image"
+          >
+            <FaChevronLeft aria-hidden="true" />
+          </button>
 
-    useEffect(() => {
+          <button
+            type="button"
+            className="slider-arrow right"
+            onClick={next}
+            aria-label="Next image"
+          >
+            <FaChevronRight aria-hidden="true" />
+          </button>
 
-        if (images.length <= 1) return;
-
-        const interval = setInterval(() => {
-
-            next();
-
-        }, 5000);
-
-        return () => clearInterval(interval);
-
-    }, [current]);
-
-    return (
-
-        <div className="image-slider">
-
-            <img
-                src={images[current]}
-                alt=""
-            />
-
-            {images.length > 1 && (
-
-                <>
-
-                    <button
-                        className="slider-arrow left"
-                        onClick={prev}
-                    >
-
-                        <FaChevronLeft />
-
-                    </button>
-
-                    <button
-                        className="slider-arrow right"
-                        onClick={next}
-                    >
-
-                        <FaChevronRight />
-
-                    </button>
-
-                    <div className="slider-dots">
-
-                        {images.map((_, index) => (
-
-                            <span
-                                key={index}
-                                className={
-                                    current === index
-                                        ? "dot active"
-                                        : "dot"
-                                }
-                                onClick={() => setCurrent(index)}
-                            />
-
-                        ))}
-
-                    </div>
-
-                </>
-
-            )}
-
-        </div>
-
-    );
-
+          <div className="slider-dots" aria-label="Choose slide">
+            {images.map((image, index) => (
+              <button
+                type="button"
+                key={`${image}-${index}`}
+                className={safeCurrent === index ? "dot active" : "dot"}
+                onClick={() => setCurrent(index)}
+                aria-label={`Show slide ${index + 1}`}
+                aria-current={safeCurrent === index ? "true" : undefined}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 export default ImageSlider;

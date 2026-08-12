@@ -173,7 +173,8 @@
     color: #fff;
 }
 
-.nav-active-indicator {
+.nav-links::before {
+    content: "";
     position: absolute;
     top: 4px;
     left: 4px;
@@ -187,8 +188,8 @@
 
     background:
         linear-gradient(135deg,
-            #ad9878,
-            #8f7858);
+            #806d52,
+            #6f5b44);
 
     box-shadow:
         0 9px 24px rgba(70, 54, 35, 0.3),
@@ -251,7 +252,7 @@
 .search-button:hover {
     transform: translateY(-2px);
 
-    border-color: #9a8466;
+    border-color: #7c684e;
 
     background:
         rgba(154, 132, 102, 0.78);
@@ -300,9 +301,9 @@
 .mobile-icon:hover {
     transform: scale(1.05);
 
-    border-color: #9a8466;
+    border-color: #7c684e;
 
-    background: #9a8466;
+    background: #7c684e;
 }
 
 .navbar-overlay {
@@ -391,7 +392,7 @@
 
     .search-button:hover,
     .mobile-icon:hover {
-        border-color: #9a8466;
+        border-color: #7c684e;
         background: rgba(154, 132, 102, 0.82);
     }
 
@@ -483,7 +484,8 @@
         color: #fff;
     }
 
-    .nav-active-indicator {
+    .nav-links::before {
+    content: "";
         display: none;
     }
 
