@@ -30,8 +30,10 @@ test("robots and sitemap expose all public routes", async () => {
   const robots = await readFile(resolve("public/robots.txt"), "utf8");
   const sitemap = await readFile(resolve("public/sitemap.xml"), "utf8");
 
-  assert.match(robots, /Sitemap:\s+https:\/\/silverceiling\.sa\/sitemap\.xml/);
-
+  assert.match(
+    robots,
+    /Sitemap:\s+https:\/\/silverceiling\.com\.sa\/sitemap\.xml/
+  );
   for (const route of routeManifest) {
     const url = `${SITE_URL}${route.path === "/" ? "/" : route.path}`;
     assert.ok(sitemap.includes(`<loc>${url}</loc>`));

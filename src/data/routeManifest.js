@@ -1,4 +1,4 @@
-export const SITE_URL = "https://silverceiling.sa";
+export const SITE_URL = "https://silverceiling.com.sa";
 export const SOCIAL_IMAGE_PATH = "/og-cover.webp";
 
 export const routeManifest = [

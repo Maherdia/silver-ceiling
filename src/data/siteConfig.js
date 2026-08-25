@@ -14,7 +14,7 @@ const siteConfig = {
   },
 
   seo: {
-    siteUrl: "https://silverceiling.sa",
+    siteUrl: "https://silverceiling.com.sa",
     title: "Silver Ceiling Contracting | Riyadh",
     description:
       "Silver Ceiling Contracting provides integrated contracting, interior fit-out, renovation, landscaping, outdoor development, and turnkey project solutions in Saudi Arabia.",
@@ -58,7 +58,7 @@ const siteConfig = {
     whatsappDisplay: "+966 50 057 2080",
     whatsappLink: "+966500572080",
 
-    email: "info@silverceiling.sa",
+    email: "info@silverceiling.com.sa",
 
     address: "Al Olaya, Riyadh, Saudi Arabia",
 
